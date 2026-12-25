@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Розыгрыш билетов — КНТ им. Б.И. Корнилова</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C62828;
+    --red-dark: #8E1B1B;
+    --black: #1A1A1A;
+    --dark: #121212;
+    --white: #FFFFFF;
+    --gray: #F2F2F2;
+    --border: #D6D6D6;
+    --green: #2E7D32;
+    --green-bg: #E8F5E9;
+    --radius: 2px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  button, input { font-family: inherit; border-radius: var(--radius); }
+  .hidden { display: none !important; }
+
+  /* HEADER */
+  header.top {
+    background: var(--black);
+    color: var(--white);
+    border-bottom: 4px solid var(--red);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .top-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Roboto Condensed', Impact, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .brand svg { width: 44px; height: 44px; flex-shrink: 0; }
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .btn-red {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+  }
+  .btn-red:hover { background: var(--red-dark); border-color: var(--red-dark); }
+  .btn-dark {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+  .btn-dark:hover { background: #333; }
+  .btn-outline {
+    background: transparent;
+    color: var(--black);
+    border-color: var(--black);
+  }
+  .btn-outline:hover { background: var(--black); color: var(--white); }
+  .btn-outline-white {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+  }
+  .btn-outline-white:hover { background: var(--white); color: var(--black); }
+  .btn-sm { padding: 7px 12px; font-size: 12px; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: var(--black);
+    color: var(--white);
+    overflow: hidden;
+    border-bottom: 4px solid var(--red);
+  }
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 46px 18px 54px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .red-line {
+    width: 64px;
+    height: 6px;
+    background: var(--red);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Roboto Condensed', Impact, sans-serif;
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1.02;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+    letter-spacing: 0.5px;
+  }
+  .hero p.sub {
+    margin: 0 0 22px;
+    color: #D6D6D6;
+    font-size: 17px;
+    max-width: 560px;
+  }
+  .hero-card {
+    background: var(--white);
+    color: var(--black);
+    border: 2px solid var(--border);
+    border-top: 6px solid var(--red);
+    padding: 20px;
+  }
+  .hero-card h3 {
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 20px;
+  }
+  .hero-card .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .hero-card .stat-row:last-of-type { border-bottom: 0; }
+  .hero-card .stat-row strong { color: var(--red); font-size: 16px; }
+
+  /* SECTIONS */
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 18px 56px; }
+  .section-title {
+    font-family: 'Roboto Condensed', sans-serif;
+    text-transform: uppercase;
+    font-size: 24px;
+    margin: 0 0 18px;
+    padding-left: 12px;
+    border-left: 5px solid var(--red);
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .step-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--red);
+    padding: 20px;
+  }
+  .step-num {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .step-card h4 { margin: 0 0 6px; text-transform: uppercase; font-size: 16px; }
+  .step-card p { margin: 0; font-size: 14px; color: #444; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    border-top: 4px solid var(--red);
+    padding: 22px 18px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-logo-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+  }
+  .footer-logo-btn svg { width: 54px; height: 54px; display: block; }
+  .footer-text { font-size: 13px; color: #BDBDBD; }
+
+  /* MODALS */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(10, 10, 10, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s;
+  }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .modal {
+    background: var(--white);
+    border: 2px solid var(--black);
+    border-top: 6px solid var(--red);
+    width: min(520px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 24px;
+    position: relative;
+  }
+  .modal.wide { width: min(760px, 100%); }
+  .modal-x {
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 32px; height: 32px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .modal h2 {
+    font-family: 'Roboto Condensed', sans-serif;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+    font-size: 24px;
+  }
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 12px 0 5px;
+    color: #333;
+  }
+  .field-input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 16px;
+    background: #FAFAFA;
+    color: var(--black);
+  }
+  .field-input:focus { outline: none; border-color: var(--red); background: var(--white); }
+  .err-box {
+    background: #FDECEC;
+    border: 1px solid var(--red);
+    color: var(--red-dark);
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* TICKET AWARD MODAL */
+  .ticket-popup {
+    text-align: center;
+    padding: 10px 6px;
+  }
+  .ticket-thanks {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+  .ticket-code-big {
+    font-family: 'Roboto Condensed', Impact, sans-serif;
+    font-size: clamp(56px, 12vw, 88px);
+    font-weight: 700;
+    letter-spacing: 4px;
+    line-height: 1;
+    padding: 18px 10px;
+    margin: 10px 0 14px;
+    border: 3px solid var(--black);
+    background: var(--gray);
+  }
+  .ticket-caption {
+    font-size: 14px;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  /* PROFILE */
+  .profile-meta {
+    background: var(--gray);
+    border-left: 4px solid var(--red);
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+  .tickets-list { display: flex; flex-direction: column; gap: 10px; }
+  .ticket-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 2px solid var(--border);
+    padding: 12px 14px;
+    background: var(--white);
+  }
+  .ticket-row.win {
+    border-color: var(--green);
+    background: var(--green-bg);
+  }
+  .ticket-row .t-code {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  .ticket-row .t-status {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .empty-note { color: #666; font-size: 14px; text-align: center; padding: 18px; border: 1px dashed var(--border); }
+
+  /* ADMIN PANEL */
+  .admin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .admin-card {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--red);
+    padding: 16px;
+    background: var(--white);
+  }
+  .admin-card h3 { margin: 0 0 6px; font-size: 16px; text-transform: uppercase; font-family: 'Roboto Condensed', sans-serif; }
+  .admin-card p { margin: 0 0 12px; font-size: 13px; color: #555; }
+  .admin-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .admin-stat {
+    flex: 1 1 120px;
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: center;
+  }
+  .admin-stat b { display: block; font-size: 28px; color: var(--red); font-family: 'Roboto Condensed', sans-serif; }
+
+  /* PARTICIPANTS */
+  .participants-head {
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 12px;
+    text-transform: uppercase;
+    font-size: 14px;
+  }
+  .participants-scroll {
+    max-height: 55vh;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+  }
+  .p-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .p-row:nth-child(even) { background: #FAFAFA; }
+  .p-row .p-group { color: var(--red); font-weight: 700; white-space: nowrap; }
+
+  /* QR MODAL */
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .qr-card {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--red);
+    padding: 12px;
+    text-align: center;
+    background: var(--white);
+    break-inside: avoid;
+  }
+  .qr-card img { width: 100%; max-width: 170px; height: auto; display: block; margin: 0 auto 8px; }
+  .qr-token {
+    font-family: 'Roboto Condensed', monospace;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--black);
+  }
+  .qr-sub { font-size: 11px; color: #666; margin-top: 4px; }
+
+  /* DRAW SCREEN */
+  #draw-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: var(--black);
+    color: var(--white);
+    display: none;
+    flex-direction: column;
+  }
+  #draw-screen.active { display: flex; }
+  .draw-top {
+    padding: 14px 22px;
+    border-bottom: 3px solid var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .draw-top h2 {
+    margin: 0;
+    font-family: 'Roboto Condensed', sans-serif;
+    text-transform: uppercase;
+    font-size: clamp(22px, 3vw, 34px);
+    letter-spacing: 1px;
+  }
+  .draw-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 20px;
+    padding: 20px 22px;
+    min-height: 0;
+  }
+  .wheel-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #333;
+    background: radial-gradient(circle at center, #242424 0%, #121212 75%);
+    position: relative;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .wheel-wrap {
+    position: relative;
+    width: min(480px, 78vh, 90vw);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wheel-outer {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 8px solid var(--red);
+    position: relative;
+    background: conic-gradient(
+      var(--red) 0deg 30deg,
+      var(--black) 30deg 60deg,
+      #2b2b2b 60deg 90deg,
+      var(--red) 90deg 120deg,
+      #2b2b2b 120deg 150deg,
+      var(--black) 150deg 180deg,
+      var(--red) 180deg 210deg,
+      #2b2b2b 210deg 240deg,
+      var(--black) 240deg 270deg,
+      var(--red) 270deg 300deg,
+      #2b2b2b 300deg 330deg,
+      var(--black) 330deg 360deg
+    );
+    box-shadow: inset 0 0 0 6px #111, 0 0 0 3px #444;
+    transition: transform 3.4s cubic-bezier(0.12, 0.8, 0.18, 1);
+  }
+  .wheel-center {
+    position: absolute;
+    width: 46%;
+    height: 46%;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--black);
+    border: 6px solid var(--red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 2;
+    padding: 8px;
+  }
+  .wheel-center .wc-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--red);
+    letter-spacing: 1px;
+  }
+  .wheel-center .wc-code {
+    font-family: 'Roboto Condensed', Impact, sans-serif;
+    font-size: clamp(28px, 4.8vw, 54px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.05;
+  }
+  .wheel-pointer {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 28px solid var(--white);
+    z-index: 3;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.6));
+  }
+  .draw-actions {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .winner-banner {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 20px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--green);
+    padding: 8px 18px;
+    border: 2px solid #81C784;
+  }
+  .draw-side {
+    border: 1px solid #333;
+    background: #181818;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .draw-side h3 {
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Roboto Condensed', sans-serif;
+    text-transform: uppercase;
+    font-size: 18px;
+  }
+  .winners-list {
+    padding: 12px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .winner-item {
+    background: var(--white);
+    color: var(--black);
+    border: 2px solid var(--green);
+    padding: 10px 12px;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    cursor: pointer;
+    transition: opacity .2s, background .2s;
+    position: relative;
+  }
+  .winner-item::after {
+    content: "нажмите, чтобы выдать приз";
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    color: #666;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .winner-item:hover { background: #F1F8E9; }
+  .winner-item.claimed {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(40px);
+  }
+  .side-empty { color: #888; font-size: 14px; text-align: center; padding: 20px; }
+
+  /* PRINT */
+  @media print {
+    body * { visibility: hidden; }
+    #qr-print-area, #qr-print-area * { visibility: visible; }
+    #qr-print-area {
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%;
+      background: #fff;
+    }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 820px) {
+    .hero-inner { grid-template-columns: 1fr; padding: 28px 14px 34px; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .admin-grid { grid-template-columns: 1fr; }
+    .draw-body { grid-template-columns: 1fr; }
+    .draw-side { max-height: 220px; }
+    .brand span { display: none; }
+    .top-inner { padding: 8px 12px; }
+    main { padding: 20px 14px 40px; }
+    .modal { padding: 18px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <!-- Векторная эмблема КНТ -->
+      <svg viewBox="0 0 220 110" aria-label="КНТ">
+        <rect x="2" y="2" width="216" height="106" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+        <path d="M4 4 H105 V34 H4 Z" fill="#C62828"/>
+        <rect x="4" y="34" width="101" height="42" fill="#FFFFFF"/>
+        <rect x="105" y="4" width="111" height="72" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+        <!-- Колонны слева -->
+        <rect x="22" y="20" width="16" height="44" rx="2" fill="#1A1A1A"/>
+        <rect x="56" y="20" width="16" height="44" rx="2" fill="#1A1A1A"/>
+        <rect x="16" y="14" width="28" height="6" fill="#1A1A1A"/>
+        <rect x="50" y="14" width="28" height="6" fill="#1A1A1A"/>
+        <rect x="16" y="58" width="28" height="6" fill="#1A1A1A"/>
+        <rect x="50" y="58" width="28" height="6" fill="#1A1A1A"/>
+        <rect x="12" y="68" width="72" height="8" rx="2" fill="#1A1A1A"/>
+        <!-- Капля -->
+        <path d="M48 70 C48 70 32 88 32 98 C32 105 39 108 48 108 C57 108 64 105 64 98 C64 88 48 70 48 70 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+        <path d="M46 84 C42 90 42 98 47 102" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+        <!-- Колбы справа -->
+        <path d="M142 18 H164 V32 H142 Z" fill="#1A1A1A"/>
+        <path d="M130 56 L144 32 H162 L176 56 Z" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M186 36 H206 V52 C198 52 194 58 194 68 H186 V36 Z" fill="none" stroke="#1A1A1A" stroke-width="4"/>
+        <circle cx="196" cy="64" r="14" fill="#1A1A1A"/>
+        <!-- Красная лента с КНТ -->
+        <rect x="4" y="78" width="212" height="28" fill="#C62828"/>
+        <text x="110" y="99" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900" fill="#FFFFFF" letter-spacing="4">КНТ</text>
+      </svg>
+      <span>Кстовский нефтяной техникум</span>
+    </div>
+
+    <div class="top-nav">
+      <button class="btn btn-outline-white btn-sm" onclick="openProfile()">Мой профиль</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <!-- Индустриальный паттерн (трубы/шестерёнки) -->
+  <svg class="hero-pattern" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <defs>
+      <pattern id="ind-pat" width="180" height="180" patternUnits="userSpaceOnUse">
+        <path d="M0 40 H180 M0 90 H180 M0 140 H180" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+        <circle cx="40" cy="40" r="14" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="140" cy="90" r="18" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M40 26 V12 M40 54 V68 M26 40 H12 M54 40 H68" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M60 140 L90 110 L120 140" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+        <rect x="110" y="25" width="28" height="28" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#ind-pat)"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div>
+      <div class="red-line"></div>
+      <h1>РОЗЫГРЫШ БИЛЕТОВ</h1>
+      <p class="sub">Кстовский нефтяной техникум имени Б.И. Корнилова. Сканируйте QR-коды на испытаниях, получайте билеты и следите за розыгрышем в актовом зале.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-red" onclick="openProfile()">Мои билеты</button>
+        <button class="btn btn-outline-white" onclick="openRestore()">Восстановить профиль</button>
+      </div>
+    </div>
+
+    <div class="hero-card" id="hero-status-card">
+      <h3>Ваш статус</h3>
+      <div id="hero-status-body">
+        <p style="font-size:14px;color:#555;margin:0;">Отсканируйте QR-код на испытании, чтобы зарегистрироваться и получить первый билет.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <h2 class="section-title">Как это работает</h2>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <h4>Сканируйте QR-код</h4>
+      <p>На каждом испытании ответственный показывает QR-код. Наведите камеру телефона — откроется сайт.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <h4>Получите билет</h4>
+      <p>При первом входе вы регистрируетесь (ФИО и группа) и получаете 6-значный номер билета. Каждый новый QR — ещё один билет.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <h4>Ждите розыгрыша</h4>
+      <p>Все билеты попадают в общее колесо. Во время розыгрыша в актовом зале выигравшие номера появляются на экране.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <button class="footer-logo-btn" onclick="handleFooterLogoClick()" title="Вход для администратора">
+      <svg viewBox="0 0 220 110" aria-label="КНТ">
+        <rect x="2" y="2" width="216" height="106" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+        <path d="M4 4 H105 V34 H4 Z" fill="#C62828"/>
+        <rect x="4" y="34" width="101" height="42" fill="#FFFFFF"/>
+        <rect x="105" y="4" width="111" height="72" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+        <rect x="22" y="20" width="16" height="44" rx="2" fill="#1A1A1A"/>
+        <rect x="56" y="20" width="16" height="44" rx="2" fill="#1A1A1A"/>
+        <rect x="16" y="14" width="28" height="6" fill="#1A1A1A"/>
+        <rect x="50" y="14" width="28" height="6" fill="#1A1A1A"/>
+        <rect x="12" y="68" width="72" height="8" rx="2" fill="#1A1A1A"/>
+        <path d="M48 70 C48 70 32 88 32 98 C32 105 39 108 48 108 C57 108 64 105 64 98 C64 88 48 70 48 70 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+        <circle cx="196" cy="64" r="14" fill="#1A1A1A"/>
+        <rect x="4" y="78" width="212" height="28" fill="#C62828"/>
+        <text x="110" y="99" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900" fill="#FFFFFF" letter-spacing="4">КНТ</text>
+      </svg>
+      <span class="footer-text">Кстовский нефтяной техникум им. Б.И. Корнилова</span>
+    </button>
+    <div class="footer-text">Розыгрыш билетов · 2026</div>
+  </div>
+</footer>
+
+<!-- РЕГИСТРАЦИЯ -->
+<div class="overlay" id="reg-overlay">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('reg-overlay')">✕</button>
+    <h2>Регистрация участника</h2>
+    <p style="font-size:14px;color:#555;margin:0 0 8px;">Это ваш первый QR-код. Заполните данные, чтобы получить первый билет.</p>
+    <label class="field-label" for="reg-name">ФИО</label>
+    <input id="reg-name" class="field-input" type="text" placeholder="Иванов Иван Иванович" maxlength="120">
+    <label class="field-label" for="reg-group">Группа</label>
+    <input id="reg-group" class="field-input" type="text" placeholder="НГ-1-25" maxlength="40">
+    <div id="reg-error" class="err-box hidden"></div>
+    <button class="btn btn-red" style="width:100%;margin-top:16px;" id="reg-submit" onclick="submitRegistration()">Зарегистрироваться и получить билет</button>
+  </div>
+</div>
+
+<!-- БИЛЕТ -->
+<div class="overlay" id="ticket-overlay">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('ticket-overlay')">✕</button>
+    <div class="ticket-popup">
+      <div class="ticket-thanks" id="ticket-thanks">Спасибо за регистрацию!</div>
+      <div class="ticket-code-big" id="ticket-code-big">000000</div>
+      <div class="ticket-caption">Вот номер вашего билета</div>
+    </div>
+    <button class="btn btn-dark" style="width:100%;margin-top:16px;" onclick="closeModal('ticket-overlay');openProfile();">Открыть мои билеты</button>
+  </div>
+</div>
+
+<!-- ПОВТОРНЫЙ QR -->
+<div class="overlay" id="dupe-overlay">
+  <div class="modal" style="text-align:center;">
+    <button class="modal-x" onclick="closeModal('dupe-overlay')">✕</button>
+    <div style="font-size:42px;margin-bottom:8px;">🚫</div>
+    <h2 style="color:var(--red);">Вы уже использовали этот QR-код!</h2>
+    <p style="font-size:15px;color:#444;">Не жульничаем! Один QR-код даёт только один билет.</p>
+    <button class="btn btn-dark" style="width:100%;margin-top:14px;" onclick="closeModal('dupe-overlay')">Понятно</button>
+  </div>
+</div>
+
+<!-- НЕДЕЙСТВИТЕЛЬНЫЙ QR -->
+<div class="overlay" id="invalid-overlay">
+  <div class="modal" style="text-align:center;">
+    <button class="modal-x" onclick="closeModal('invalid-overlay')">✕</button>
+    <h2>QR-код недействителен</h2>
+    <p style="font-size:14px;color:#555;">Возможно, коды были сброшены или ссылка устарела. Обратитесь к организатору.</p>
+    <button class="btn btn-dark" style="width:100%;margin-top:14px;" onclick="closeModal('invalid-overlay')">Закрыть</button>
+  </div>
+</div>
+
+<!-- ПРОФИЛЬ -->
+<div class="overlay" id="profile-overlay">
+  <div class="modal wide">
+    <button class="modal-x" onclick="closeModal('profile-overlay')">✕</button>
+    <h2>Мой профиль</h2>
+    <div id="profile-meta" class="profile-meta"></div>
+    <div class="tickets-list" id="profile-tickets"></div>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+      <button class="btn btn-dark btn-sm" onclick="loadProfile()">Обновить</button>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('profile-overlay');openRestore();">Это не я / сменить профиль</button>
+    </div>
+  </div>
+</div>
+
+<!-- ВОССТАНОВЛЕНИЕ -->
+<div class="overlay" id="restore-overlay">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('restore-overlay')">✕</button>
+    <h2>Восстановить профиль</h2>
+    <p style="font-size:14px;color:#555;margin:0 0 8px;">Введите ФИО и группу, с которыми регистрировались.</p>
+    <label class="field-label" for="restore-name">ФИО</label>
+    <input id="restore-name" class="field-input" type="text" placeholder="Иванов Иван Иванович">
+    <label class="field-label" for="restore-group">Группа</label>
+    <input id="restore-group" class="field-input" type="text" placeholder="НГ-1-25">
+    <div id="restore-error" class="err-box hidden"></div>
+    <button class="btn btn-red" style="width:100%;margin-top:14px;" onclick="submitRestore()">Найти профиль</button>
+  </div>
+</div>
+
+<!-- ПАРОЛЬ АДМИНА -->
+<div class="overlay" id="admin-pass-overlay">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('admin-pass-overlay')">✕</button>
+    <h2>Вход для администратора</h2>
+    <label class="field-label" for="admin-pass-input">Пароль</label>
+    <input id="admin-pass-input" class="field-input" type="password" placeholder="Введите пароль">
+    <div id="admin-pass-error" class="err-box hidden"></div>
+    <button class="btn btn-red" style="width:100%;margin-top:14px;" onclick="submitAdminPass()">Войти</button>
+  </div>
+</div>
+
+<!-- АДМИН ПАНЕЛЬ -->
+<div class="overlay" id="admin-overlay">
+  <div class="modal wide">
+    <button class="modal-x" onclick="closeModal('admin-overlay')">✕</button>
+    <h2>Панель администратора</h2>
+
+    <div class="admin-stats">
+      <div class="admin-stat"><b id="stat-participants">0</b>Участников</div>
+      <div class="admin-stat"><b id="stat-tickets">0</b>Билетов</div>
+      <div class="admin-stat"><b id="stat-qr">0</b>QR-кодов</div>
+    </div>
+
+    <div class="admin-grid">
+      <div class="admin-card">
+        <h3>QR-коды для испытаний</h3>
+        <p>Сгенерировать 10 новых QR-кодов для печати и раздачи на конкурсах.</p>
+        <button class="btn btn-red btn-sm" onclick="generateQRCodes()">Сгенерировать 10 QR-кодов</button>
+        <button class="btn btn-outline btn-sm" onclick="openQRModal()">Открыть и распечатать</button>
+      </div>
+
+      <div class="admin-card">
+        <h3>Участники</h3>
+        <p>Посмотреть список всех зарегистрированных участников и количество билетов.</p>
+        <button class="btn btn-dark btn-sm" onclick="openParticipants()">Открыть список участников</button>
+      </div>
+
+      <div class="admin-card">
+        <h3>Запуск лотереи</h3>
+        <p>Перейти на большой экран с колесом для розыгрыша билетов.</p>
+        <button class="btn btn-red btn-sm" onclick="confirmStartDraw()">Начать лотерею</button>
+      </div>
+
+      <div class="admin-card">
+        <h3>Сброс перед новым мероприятием</h3>
+        <p>Удалить все билеты и QR-коды. Участники сохранятся.</p>
+        <button class="btn btn-outline btn-sm" style="border-color:var(--red);color:var(--red);" onclick="resetTicketsAndQR()">Завершить и сбросить билеты/QR</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- СПИСОК УЧАСТНИКОВ -->
+<div class="overlay" id="participants-overlay">
+  <div class="modal wide">
+    <button class="modal-x" onclick="closeModal('participants-overlay')">✕</button>
+    <h2>Участники</h2>
+    <div class="participants-head" id="participants-head">Всего участников: 0</div>
+    <div class="participants-scroll" id="participants-list"></div>
+  </div>
+</div>
+
+<!-- QR-КОДЫ -->
+<div class="overlay" id="qr-overlay">
+  <div class="modal wide">
+    <button class="modal-x" onclick="closeModal('qr-overlay')">✕</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <h2 style="margin:0;">QR-коды испытаний</h2>
+      <button class="btn btn-red btn-sm" onclick="window.print()">Печать QR-кодов</button>
+    </div>
+    <div id="qr-print-area">
+      <div class="qr-grid" id="qr-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ЭКРАН РОЗЫГРЫША -->
+<div id="draw-screen">
+  <div class="draw-top">
+    <h2>Розыгрыш билетов — КНТ</h2>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span id="draw-remaining" style="font-size:13px;color:#BDBDBD;">Активных билетов: 0</span>
+      <button class="btn btn-outline-white btn-sm" onclick="exitDrawScreen()">← В админку</button>
+    </div>
+  </div>
+
+  <div class="draw-body">
+    <div class="wheel-zone">
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <div class="wheel-outer" id="wheel-outer"></div>
+        <div class="wheel-center">
+          <div class="wc-label" id="wheel-label">Билет</div>
+          <div class="wc-code" id="wheel-code">------</div>
+        </div>
+      </div>
+
+      <div class="draw-actions">
+        <button class="btn btn-red" id="spin-btn" onclick="spinWheel()">Крутить колесо</button>
+        <div id="winner-banner" class="winner-banner hidden">ВЫИГРАЛ!</div>
+      </div>
+    </div>
+
+    <div class="draw-side">
+      <h3>Выпавшие билеты</h3>
+      <div class="winners-list" id="winners-list">
+        <div class="side-empty">Пока пусто. Нажмите «Крутить колесо».</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ====== НАСТРОЙКИ ======
+  const SUPABASE_URL = "https://gypmjgyttxrdnfxgronv.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd5cG1qZ3l0dHhyZG5meGdyb252Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTI2NTMsImV4cCI6MjExMjkyODY1M30.Jpn_NZhzYrddZW_cuUzxtv91ZIRsSiq_W0qX7rDYZCs";
+  const ADMIN_PASSWORD = "knt2026lot";
+
+  const LS_PID = "knt_lottery_pid";
+  let currentParticipant = null;
+  let isAdmin = false;
+  let pendingQrToken = null;
+  let profilePollTimer = null;
+  let isSpinning = false;
+  let wheelRotation = 0;
+
+  // ====== SUPABASE REST ======
+  async function sb(path, options = {}) {
+    const headers = {
+      "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + SUPABASE_KEY,
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    };
+    const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, { ...options, headers });
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (_) { data = text; }
+    if (!res.ok) {
+      const msg = (data && (data.message || data.details || data.hint)) || text || ("HTTP " + res.status);
+      throw new Error(msg);
+    }
+    return data;
+  }
+
+  // ====== УТИЛИТЫ ======
+  function openModal(id) {
+    document.getElementById(id).classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  function esc(s) {
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // ====== QR-ТОКЕН ИЗ URL ======
+  function getQrTokenFromUrl() {
+    const params = new URLSearchParams(location.search);
+    return params.get("t");
+  }
+  function clearUrlToken() {
+    if (location.search) {
+      history.replaceState({}, document.title, location.pathname);
+    }
+  }
+
+  // ====== ПРОВЕРКА СУЩЕСТВОВАНИЯ QR ======
+  async function isValidQrToken(token) {
+    if (!token) return false;
+    const rows = await sb("lottery_qrcodes?token=eq." + encodeURIComponent(token) + "&select=id");
+    return Array.isArray(rows) && rows.length > 0;
+  }
+
+  // ====== СОЗДАНИЕ БИЛЕТА ======
+  async function createTicket(participantId, qrToken) {
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      try {
+        const res = await sb("lottery_tickets", {
+          method: "POST",
+          headers: { "Prefer": "return=representation" },
+          body: JSON.stringify({
+            participant_id: participantId,
+            code,
+            qr_token: qrToken
+          })
+        });
+        return Array.isArray(res) ? res[0] : res;
+      } catch (e) {
+        const msg = String(e.message || "");
+        if (msg.includes("participant_id") && msg.includes("qr_token")) {
+          const err = new Error("ALREADY_USED");
+          err.code = "ALREADY_USED";
+          throw err;
+        }
+        if (!msg.includes("duplicate")) throw e;
+      }
+    }
+    throw new Error("Не удалось сгенерировать уникальный билет.");
+  }
+
+  // ====== ПОКАЗ БИЛЕТА ======
+  function showTicketPopup(thanksText, code) {
+    document.getElementById("ticket-thanks").textContent = thanksText;
+    document.getElementById("ticket-code-big").textContent = code;
+    openModal("ticket-overlay");
+  }
+
+  // ====== ЗАГРУЗКА ТЕКУЩЕГО ПРОФИЛЯ ======
+  async function loadParticipantById(pid) {
+    const rows = await sb("lottery_participants?id=eq." + pid + "&select=*");
+    if (!rows || !rows.length) return null;
+    return rows[0];
+  }
+
+  async function initParticipant() {
+    const pid = localStorage.getItem(LS_PID);
+    if (!pid) return null;
+    try {
+      const p = await loadParticipantById(pid);
+      if (!p) {
+        localStorage.removeItem(LS_PID);
+        return null;
+      }
+      currentParticipant = p;
+      return p;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // ====== ГЛАВНЫЙ ОБРАБОТЧИК СТАРТА / СКАНА ======
+  async function handleStart() {
+    await initParticipant();
+    await renderHeroStatus();
+
+    const token = getQrTokenFromUrl();
+    if (!token) return;
+
+    // Проверяем валидность QR
+    let valid = false;
+    try { valid = await isValidQrToken(token); } catch (_) {}
+    if (!valid) {
+      clearUrlToken();
+      openModal("invalid-overlay");
+      return;
+    }
+
+    if (!currentParticipant) {
+      // Первый скан -> регистрация
+      pendingQrToken = token;
+      openModal("reg-overlay");
+    } else {
+      // Уже участник -> пробуем выдать новый билет
+      await processExistingParticipantScan(token);
+    }
+  }
+
+  // ====== РЕГИСТРАЦИЯ ======
+  async function submitRegistration() {
+    const name = document.getElementById("reg-name").value.trim();
+    const group = document.getElementById("reg-group").value.trim();
+    const errEl = document.getElementById("reg-error");
+    errEl.classList.add("hidden");
+
+    if (name.length < 3 || group.length < 1) {
+      errEl.textContent = "Пожалуйста, заполните ФИО и группу.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    const btn = document.getElementById("reg-submit");
+    btn.disabled = true;
+    btn.textContent = "Регистрируем...";
+
+    try {
+      const inserted = await sb("lottery_participants", {
+        method: "POST",
+        headers: { "Prefer": "return=representation" },
+        body: JSON.stringify({ full_name: name, group_name: group })
+      });
+      const p = Array.isArray(inserted) ? inserted[0] : inserted;
+      currentParticipant = p;
+      localStorage.setItem(LS_PID, p.id);
+
+      const token = pendingQrToken || getQrTokenFromUrl();
+      pendingQrToken = null;
+      clearUrlToken();
+
+      const ticket = await createTicket(p.id, token || "REG-" + p.id);
+      closeModal("reg-overlay");
+      showTicketPopup("Спасибо за регистрацию!", ticket.code);
+      await renderHeroStatus();
+    } catch (e) {
+      errEl.textContent = "Ошибка регистрации: " + e.message;
+      errEl.classList.remove("hidden");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Зарегистрироваться и получить билет";
+    }
+  }
+
+  // ====== СКАН ДЛЯ СУЩЕСТВУЮЩЕГО УЧАСТНИКА ======
+  async function processExistingParticipantScan(token) {
+    clearUrlToken();
+    try {
+      const ticket = await createTicket(currentParticipant.id, token);
+      showTicketPopup("Спасибо за участие!", ticket.code);
+      await renderHeroStatus();
+    } catch (e) {
+      if (e.code === "ALREADY_USED") {
+        openModal("dupe-overlay");
+      } else {
+        alert("Ошибка: " + e.message);
+      }
+    }
+  }
+
+  // ====== СТАТУС НА ГЛАВНОЙ ======
+  async function renderHeroStatus() {
+    const box = document.getElementById("hero-status-body");
+    if (!currentParticipant) {
+      box.innerHTML = '<p style="font-size:14px;color:#555;margin:0;">Отсканируйте QR-код на испытании, чтобы зарегистрироваться и получить первый билет.</p>';
+      return;
+    }
+    try {
+      const tickets = await sb(
+        "lottery_tickets?participant_id=eq." + currentParticipant.id +
+        "&prize_claimed=eq.false&select=*&order=created_at.asc"
+      );
+      const wins = tickets.filter(t => t.is_winner).length;
+      box.innerHTML = `
+        <div class="stat-row"><span>Участник</span><strong>${esc(currentParticipant.full_name)}</strong></div>
+        <div class="stat-row"><span>Группа</span><strong>${esc(currentParticipant.group_name)}</strong></div>
+        <div class="stat-row"><span>Билетов</span><strong>${tickets.length}</strong></div>
+        <div class="stat-row"><span>Побед (ожидает приз)</span><strong>${wins}</strong></div>
+      `;
+    } catch (e) {
+      box.innerHTML = '<p style="font-size:14px;color:var(--red);margin:0;">Ошибка загрузки профиля.</p>';
+    }
+  }
+
+  // ====== ПРОФИЛЬ ======
+  async function openProfile() {
+    if (!currentParticipant) {
+      openRestore();
+      return;
+    }
+    openModal("profile-overlay");
+    await loadProfile();
+    if (profilePollTimer) clearInterval(profilePollTimer);
+    profilePollTimer = setInterval(() => {
+      if (document.getElementById("profile-overlay").classList.contains("open")) {
+        loadProfile(true);
+      }
+    }, 3000);
+  }
+
+  async function loadProfile(silent = false) {
+    if (!currentParticipant) return;
+    const meta = document.getElementById("profile-meta");
+    const list = document.getElementById("profile-tickets");
+    meta.innerHTML = `<strong>${esc(currentParticipant.full_name)}</strong> · Группа: <strong>${esc(currentParticipant.group_name)}</strong>`;
+    try {
+      const tickets = await sb(
+        "lottery_tickets?participant_id=eq." + currentParticipant.id +
+        "&prize_claimed=eq.false&select=*&order=created_at.asc"
+      );
+      if (!tickets || !tickets.length) {
+        list.innerHTML = '<div class="empty-note">У вас пока нет активных билетов. Сканируйте QR-коды на испытаниях!</div>';
+        return;
+      }
+      list.innerHTML = tickets.map(t => `
+        <div class="ticket-row ${t.is_winner ? "win" : ""}">
+          <span class="t-code">${esc(t.code)}</span>
+          ${t.is_winner ? '<span class="t-status">ВЫИГРАЛ! Подойдите за призом</span>' : '<span style="font-size:12px;color:#777;">Участвует в розыгрыше</span>'}
+        </div>
+      `).join("");
+    } catch (e) {
+      if (!silent) list.innerHTML = '<div class="empty-note">Ошибка загрузки билетов.</div>';
+    }
+  }
+
+  // ====== ВОССТАНОВЛЕНИЕ ПРОФИЛЯ ======
+  function openRestore() {
+    document.getElementById("restore-error").classList.add("hidden");
+    openModal("restore-overlay");
+  }
+
+  async function submitRestore() {
+    const name = document.getElementById("restore-name").value.trim();
+    const group = document.getElementById("restore-group").value.trim();
+    const errEl = document.getElementById("restore-error");
+    errEl.classList.add("hidden");
+
+    if (!name || !group) {
+      errEl.textContent = "Введите ФИО и группу.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    try {
+      const rows = await sb(
+        "lottery_participants?full_name=ilike." + encodeURIComponent(name) +
+        "&group_name=ilike." + encodeURIComponent(group) +
+        "&select=*&limit=1"
+      );
+      if (!rows || !rows.length) {
+        errEl.textContent = "Профиль не найден. Проверьте ФИО и группу.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      currentParticipant = rows[0];
+      localStorage.setItem(LS_PID, currentParticipant.id);
+      closeModal("restore-overlay");
+      await renderHeroStatus();
+      openProfile();
+    } catch (e) {
+      errEl.textContent = "Ошибка поиска: " + e.message;
+      errEl.classList.remove("hidden");
+    }
+  }
+
+  // ====== АДМИН: ВХОД ======
+  function handleFooterLogoClick() {
+    if (isAdmin) {
+      openAdminPanel();
+    } else {
+      document.getElementById("admin-pass-input").value = "";
+      document.getElementById("admin-pass-error").classList.add("hidden");
+      openModal("admin-pass-overlay");
+    }
+  }
+
+  function submitAdminPass() {
+    const val = document.getElementById("admin-pass-input").value;
+    const errEl = document.getElementById("admin-pass-error");
+    if (val === ADMIN_PASSWORD) {
+      isAdmin = true;
+      closeModal("admin-pass-overlay");
+      openAdminPanel();
+    } else {
+      errEl.textContent = "Неверный пароль.";
+      errEl.classList.remove("hidden");
+    }
+  }
+
+  // ====== АДМИН ПАНЕЛЬ ======
+  async function openAdminPanel() {
+    openModal("admin-overlay");
+    await refreshAdminStats();
+  }
+
+  async function refreshAdminStats() {
+    try {
+      const [participants, tickets, qrs] = await Promise.all([
+        sb("lottery_participants?select=id"),
+        sb("lottery_tickets?select=id"),
+        sb("lottery_qrcodes?select=id")
+      ]);
+      document.getElementById("stat-participants").textContent = participants.length;
+      document.getElementById("stat-tickets").textContent = tickets.length;
+      document.getElementById("stat-qr").textContent = qrs.length;
+    } catch (_) {}
+  }
+
+  // ====== ГЕНЕРАЦИЯ QR ======
+  function genToken() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let s = "KNT-";
+    for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s;
+  }
+
+  async function generateQRCodes() {
+    try {
+      for (let i = 0; i < 10; i++) {
+        let ok = false;
+        for (let a = 0; a < 5 && !ok; a++) {
+          const token = genToken();
+          try {
+            await sb("lottery_qrcodes", {
+              method: "POST",
+              headers: { "Prefer": "return=minimal" },
+              body: JSON.stringify({ token })
+            });
+            ok = true;
+          } catch (e) {
+            if (!String(e.message).includes("duplicate")) throw e;
+          }
+        }
+      }
+      await refreshAdminStats();
+      openQRModal();
+    } catch (e) {
+      alert("Ошибка генерации QR: " + e.message);
+    }
+  }
+
+  async function openQRModal() {
+    const rows = await sb("lottery_qrcodes?select=*&order=created_at.asc");
+    const grid = document.getElementById("qr-grid");
+    if (!rows || !rows.length) {
+      grid.innerHTML = '<div class="empty-note">QR-коды ещё не сгенерированы.</div>';
+    } else {
+      const baseUrl = location.origin + location.pathname;
+      grid.innerHTML = rows.map(r => {
+        const url = baseUrl + "?t=" + encodeURIComponent(r.token);
+        const qrImg = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=" + encodeURIComponent(url);
+        return `
+          <div class="qr-card">
+            <img src="${qrImg}" alt="QR ${esc(r.token)}">
+            <div class="qr-token">${esc(r.token)}</div>
+            <div class="qr-sub">Наведите камеру телефона</div>
+          </div>
+        `;
+      }).join("");
+    }
+    openModal("qr-overlay");
+  }
+
+  // ====== УЧАСТНИКИ ======
+  async function openParticipants() {
+    openModal("participants-overlay");
+    const head = document.getElementById("participants-head");
+    const list = document.getElementById("participants-list");
+    head.textContent = "Загрузка...";
+    list.innerHTML = "";
+    try {
+      const [participants, tickets] = await Promise.all([
+        sb("lottery_participants?select=*&order=created_at.asc"),
+        sb("lottery_tickets?select=participant_id,is_winner")
+      ]);
+      const counts = {};
+      const wins = {};
+      tickets.forEach(t => {
+        counts[t.participant_id] = (counts[t.participant_id] || 0) + 1;
+        if (t.is_winner) wins[t.participant_id] = (wins[t.participant_id] || 0) + 1;
+      });
+      head.textContent = "Всего участников: " + participants.length;
+      if (!participants.length) {
+        list.innerHTML = '<div class="empty-note">Пока нет зарегистрированных участников.</div>';
+        return;
+      }
+      list.innerHTML = participants.map(p => `
+        <div class="p-row">
+          <div>
+            <strong>${esc(p.full_name)}</strong>
+            <span style="font-size:12px;color:#666;margin-left:6px;">Билетов: ${counts[p.id] || 0}${wins[p.id] ? ", побед: " + wins[p.id] : ""}</span>
+          </div>
+          <div class="p-group">${esc(p.group_name)}</div>
+        </div>
+      `).join("");
+    } catch (e) {
+      head.textContent = "Ошибка загрузки";
+    }
+  }
+
+  // ====== СБРОС ======
+  async function resetTicketsAndQR() {
+    if (!confirm("Удалить ВСЕ билеты и QR-коды? Участники останутся в базе. Продолжить?")) return;
+    try {
+      await sb("lottery_tickets?id=not.is.null", { method: "DELETE" });
+      await sb("lottery_qrcodes?id=not.is.null", { method: "DELETE" });
+      await refreshAdminStats();
+      alert("Билеты и QR-коды сброшены. Можно генерировать новые QR.");
+    } catch (e) {
+      alert("Ошибка сброса: " + e.message);
+    }
+  }
+
+  // ====== ПЕРЕХОД К РОЗЫГРЫШУ ======
+  function confirmStartDraw() {
+    if (confirm("Вы уверены, что хотите начать розыгрыш? Экран колеса откроется для показа в актовом зале.")) {
+      closeModal("admin-overlay");
+      openDrawScreen();
+    }
+  }
+
+  async function openDrawScreen() {
+    document.getElementById("draw-screen").classList.add("active");
+    document.body.style.overflow = "hidden";
+    await refreshDrawSide();
+    await updateRemainingCount();
+    const centerCode = document.getElementById("wheel-code");
+    centerCode.textContent = "------";
+    document.getElementById("winner-banner").classList.add("hidden");
+  }
+
+  function exitDrawScreen() {
+    document.getElementById("draw-screen").classList.remove("active");
+    document.body.style.overflow = "";
+    openAdminPanel();
+  }
+
+  async function updateRemainingCount() {
+    try {
+      const active = await sb("lottery_tickets?is_winner=eq.false&select=id");
+      document.getElementById("draw-remaining").textContent = "Активных билетов: " + active.length;
+    } catch (_) {}
+  }
+
+  async function refreshDrawSide() {
+    const list = document.getElementById("winners-list");
+    try {
+      const winners = await sb("lottery_tickets?is_winner=eq.true&prize_claimed=eq.false&select=*&order=created_at.desc");
+      if (!winners || !winners.length) {
+        list.innerHTML = '<div class="side-empty">Пока пусто. Нажмите «Крутить колесо».</div>';
+        return;
+      }
+      list.innerHTML = winners.map(w => `
+        <div class="winner-item" data-id="${w.id}" onclick="claimPrize('${w.id}', this)">${esc(w.code)}</div>
+      `).join("");
+    } catch (_) {
+      list.innerHTML = '<div class="side-empty">Ошибка загрузки.</div>';
+    }
+  }
+
+  async function claimPrize(ticketId, el) {
+    try {
+      await sb("lottery_tickets?id=eq." + ticketId, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({ prize_claimed: true })
+      });
+      el.classList.add("claimed");
+      setTimeout(() => {
+        el.remove();
+        if (!document.querySelectorAll("#winners-list .winner-item").length) {
+          document.getElementById("winners-list").innerHTML = '<div class="side-empty">Пока пусто. Нажмите «Крутить колесо».</div>';
+        }
+      }, 250);
+    } catch (e) {
+      alert("Не удалось отметить приз: " + e.message);
+    }
+  }
+
+  // ====== ВРАЩЕНИЕ КОЛЕСА ======
+  async function spinWheel() {
+    if (isSpinning) return;
+    const btn = document.getElementById("spin-btn");
+    const codeEl = document.getElementById("wheel-code");
+    const labelEl = document.getElementById("wheel-label");
+    const banner = document.getElementById("winner-banner");
+
+    isSpinning = true;
+    btn.disabled = true;
+    banner.classList.add("hidden");
+
+    try {
+      const active = await sb("lottery_tickets?is_winner=eq.false&select=*");
+      if (!active || !active.length) {
+        alert("Нет активных билетов для розыгрыша!");
+        isSpinning = false;
+        btn.disabled = false;
+        return;
+      }
+
+      const winner = active[Math.floor(Math.random() * active.length)];
+
+      // Запускаем визуал вращения
+      const wheel = document.getElementById("wheel-outer");
+      wheelRotation += 1440 + Math.floor(Math.random() * 720);
+      wheel.style.transform = "rotate(" + wheelRotation + "deg)";
+
+      labelEl.textContent = "Крутим...";
+      const scramble = setInterval(() => {
+        codeEl.textContent = String(Math.floor(100000 + Math.random() * 900000));
+      }, 55);
+
+      await new Promise(r => setTimeout(r, 3400));
+      clearInterval(scramble);
+
+      // Отмечаем победителя в базе
+      await sb("lottery_tickets?id=eq." + winner.id, {
+        method: "PATCH",
+        headers: { "Prefer": "return:minimal" },
+        body: JSON.stringify({ is_winner: true })
+      });
+
+      labelEl.textContent = "ВЫИГРАЛ";
+      codeEl.textContent = winner.code;
+      banner.textContent = "БИЛЕТ " + winner.code + " — ВЫИГРАЛ!";
+      banner.classList.remove("hidden");
+
+      await refreshDrawSide();
+      await updateRemainingCount();
+    } catch (e) {
+      alert("Ошибка розыгрыша: " + e.message);
+    } finally {
+      isSpinning = false;
+      btn.disabled = false;
+    }
+  }
+
+  // ====== СТАРТ ======
+  window.addEventListener("load", handleStart);
+</script>
+</body>
+</html>
